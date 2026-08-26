@@ -6,7 +6,7 @@
 <p align="center">
     <img src="image/gsds.jpg"  width="1000"/> <br />
     <em> 
-    Figure 1: Overview of the GSDS framework..
+    Figure 1: Overview of the GSDS framework
     </em>
 </p>
 
