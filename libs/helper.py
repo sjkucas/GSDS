@@ -112,14 +112,14 @@ def train(
             loss_freq_instance = -torch.mean(torch.log(torch.tanh(diff)))
             loss_freq += loss_freq_instance / freq_batch
 
-        loss += 1.0 * loss_freq
+        # loss += 1.0 * loss_freq
         #===============================
         label_proto = torch.tensor(label, dtype=torch.long, device=device)
         loss_proto_fft = criterion_proto(new_freq_feature, label_proto.detach())
-        loss += 0.01 * loss_proto_fft
+        loss +=  loss_proto_fft
 
         loss_proto_wave = criterion_wave(new_wave_feature, label_proto.detach())
-        loss += 0.01 * loss_proto_wave
+        loss +=  loss_proto_wave
         #=================================
         # record loss
         losses.update(loss.item(), batch_size)
