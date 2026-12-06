@@ -660,10 +660,10 @@ class Model(nn.Module):
         self.A = A.unsqueeze(0).repeat(3, 1, 1)
         self.snippet_atten1 = SniAttModule(64, n_features, n_features, 2, 2, 'sliding_att', 'encoder', 1, node,
                                        64, self.A)
-        # self.snippet_atten2 = SniAttModule(32, n_features, n_features, 2, 2, 'sliding_att', 'encoder', 1, node,
-        #                                    32, self.A)
-        # self.snippet_atten3 = SniAttModule(128, n_features, n_features, 2, 2, 'sliding_att', 'encoder', 1, node,
-        #                                    128, self.A)
+        self.snippet_atten2 = SniAttModule(32, n_features, n_features, 2, 2, 'sliding_att', 'encoder', 1, node,
+                                           32, self.A)
+        self.snippet_atten3 = SniAttModule(128, n_features, n_features, 2, 2, 'sliding_att', 'encoder', 1, node,
+                                           128, self.A)
 
 
         self.fft_filter = FFT_filter(n_features, n_features, joint_num=node)
@@ -701,9 +701,9 @@ class Model(nn.Module):
         x = self.SP(x, joint_graph) * mask.unsqueeze(3) # （n,c,t,v） spatial modeling
         x = self.tcn(x) * mask.unsqueeze(3)
         x = self.snippet_atten1(x, None, mask)
-        # x2 = self.snippet_atten2(x, None, mask)
-        # x3 = self.snippet_atten3(x, None, mask)
-        # x = (x + x2 + x3) / 3.0
+        x2 = self.snippet_atten2(x, None, mask)
+        x3 = self.snippet_atten3(x, None, mask)
+        x = (x + x2 + x3) / 3.0
 
         x_fft = self.fft_filter(x, mask) # frequency modeling
         x_wavelet, x_subtle = self.wavelet_filter(x, mask)
